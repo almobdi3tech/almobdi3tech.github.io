@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المبدع للتقنية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;800&display=swap">
+<style>
+:root{--bg:#f6f3fb;--card:#fff;--fg:#1c1030;--mute:#655a78;--line:#e0d6ef;--accent:#7b03db;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#130b1f;--card:#1f1431;--fg:#f0eafa;--mute:#b5a8cb;--line:#3b2a57;--accent:#b978ff;--on:#190730;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 Alexandria,system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--accent);color:var(--on)}
+.wrap{max-width:960px;margin:auto;padding:14px 16px}
+header h1{margin:0;font-size:1.8rem}a{color:var(--accent)}header a{color:var(--on);text-decoration:none}
+nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding-top:8px}
+h2{font-size:1.3rem;margin:24px 0 12px}p{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.card img{width:96px;height:96px;object-fit:cover;border-radius:18px}
+.icon{width:96px;height:96px;border-radius:18px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-size:2.6rem;font-weight:800;flex:none}
+.card h3{margin:0;font-size:1.1rem}small{color:var(--mute)}
+input,select,button,textarea,.btn{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);box-sizing:border-box;max-width:100%}
+button,.btn{cursor:pointer}.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:800;text-align:center;text-decoration:none}
+.big{font-size:1.8rem;font-weight:800}#out{direction:ltr;font:13px monospace;width:100%}
+.text{white-space:pre-line}footer{border-top:1px solid var(--line);margin-top:32px}
+header{box-shadow:0 2px 10px #0003}nav a{padding:4px 12px;border-radius:99px;background:#ffffff22}
+.card{box-shadow:0 2px 8px #0000000d}.chips .btn{border-radius:99px;text-decoration:none}#q{border-radius:99px;padding-inline:18px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1><a href="#">المبدع للتقنية</a></h1><nav id="nav"></nav></div></header>
+<main class="wrap">
+<form class="card" id="form" hidden>
+<h3>إضافة أو تعديل تطبيق</h3>
+<input id="url" dir="ltr" placeholder="رابط التطبيق في بلاي ستور" aria-label="الرابط">
+<input id="name" placeholder="اسم التطبيق" aria-label="الاسم">
+<select id="cat" aria-label="القسم"></select>
+<label>أيقونة التطبيق: <input id="file" type="file" accept="image/*"></label>
+<img id="prev" alt="معاينة الأيقونة" width="96" height="96" style="border-radius:18px" hidden>
+<input id="img" dir="ltr" placeholder="أو الصق عنوان صورة الأيقونة من بلاي ستور" aria-label="عنوان صورة الأيقونة">
+<textarea id="desc" rows="5" placeholder="الوصف" aria-label="الوصف"></textarea>
+<button class="main">حفظ التطبيق</button>
+<div id="msg" role="status"></div>
+<textarea id="out" rows="8" readonly aria-label="كود الملف الجديد"></textarea>
+<button type="button" id="copy">نسخ الملف الجديد</button>
+<button type="button" id="save">تنزيل index.html الجديد</button>
+</form>
+<section id="list">
+<h2>وصول سريع</h2><div class="chips" id="quick"></div>
+<h2 id="title">آخر المشاركات</h2>
+<input id="q" placeholder="ابحث عن تطبيق أو لعبة…" aria-label="بحث" style="width:100%;margin-bottom:12px">
+<p id="state">جارٍ التحميل…</p><div class="grid" id="apps"></div>
+</section>
+<article id="one" hidden></article>
+<section id="tools" hidden>
+<h2>الأدوات</h2>
+<div class="grid">
+<div class="card"><h3>النسبة المئوية</h3>
+<input id="pp" type="number" placeholder="النسبة %" aria-label="النسبة">
+<input id="pn" type="number" placeholder="من العدد" aria-label="العدد">
+<div class="big" id="pr">—</div></div>
+<div class="card"><h3>محوّل الوحدات</h3>
+<input id="uv" type="number" placeholder="القيمة" aria-label="القيمة">
+<select id="ut" aria-label="نوع التحويل">
+<option value="km">كيلومتر إلى ميل</option><option value="kg">كيلوغرام إلى رطل</option><option value="c">مئوية إلى فهرنهايت</option><option value="gb">جيجابايت إلى ميجابايت</option></select>
+<div class="big" id="ur">—</div></div>
+<div class="card"><h3>مؤقت</h3>
+<input id="tm" type="number" min="1" value="25" aria-label="الدقائق">
+<div class="big" id="tr">25:00</div>
+<button id="tb" class="main">ابدأ</button></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap chips"><a href="#about">من نحن</a><a href="#privacy">سياسة الخصوصية</a><a href="#terms">شروط الاستخدام</a><a href="#contact">تواصل معنا</a></div></footer>
+<script type="application/json" id="data">[]</script>
+<script>
+const SRC="<!doctype html>\n"+document.documentElement.outerHTML; // نسخة الملف الأصلية
+// عدّل هذه النصوص كما تريد
+const PAGES={about:['من نحن','المبدع للتقنية موقع يجمع تطبيقات مفيدة مع وصف لكل تطبيق.'],
+privacy:['سياسة الخصوصية','الموقع لا يطلب منك أي بيانات شخصية. روابط التحميل تفتح متجر Google Play وتخضع لسياسته.'],
+terms:['شروط الاستخدام','التطبيقات ملك لأصحابها، والتحميل يتم من متجر Google Play.'],
+contact:['تواصل معنا','اكتب هنا بريدك أو حساباتك.']};
+const CATS=['تطبيقات','ألعاب','أخبار التقنية','مواقع مفيدة','مراجعات','الربح من الإنترنت'];
+const $=id=>document.getElementById(id);let apps=[],admin=false;
+function el(t,txt,c){const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e}
+function link(t,h,c){const a=el('a',t,c);a.href=h;return a}
+const pkg=s=>{try{const u=new URL(s.trim()),id=u.searchParams.get('id');return u.protocol==='https:'&&u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&/^[A-Za-z]\w*(\.\w+)+$/.test(id||'')?id:null}catch(e){return null}};
+function image(a){if(!/^(https:\/\/|data:image\/)/.test(a.img||'')){const t=el('div',[...a.name][0],'icon');t.setAttribute('aria-hidden','true');return t}const i=el('img');i.src=a.img;i.alt=a.name;i.loading='lazy';return i}
+const put=(n,...k)=>n.append(...k.filter(Boolean));
+$('nav').append(link('الرئيسية','#'),...CATS.map((c,i)=>link(c,'#cat-'+i)),link('أدوات','#tools'));
+CATS.forEach(c=>$('cat').add(new Option(c,c)));
+function cards(cat){const q=$('q').value.trim().toLowerCase();
+const list=apps.filter(a=>(!cat||a.cat===cat)&&(a.name+' '+a.desc).toLowerCase().includes(q));
+$('apps').replaceChildren(...list.map(a=>{const c=el('div','','card');put(c,image(a),el('small',a.cat),el('h3',a.name),el('p',a.desc.length>90?a.desc.slice(0,90)+'…':a.desc),link('التفاصيل والتحميل','#app-'+a.id,'btn main'));
+if(admin){const e=el('button','تعديل'),d=el('button','حذف');e.type=d.type='button';
+e.onclick=()=>{$('url').value='https://play.google.com/store/apps/details?id='+a.id;for(const k of ['name','cat','img','desc'])$(k).value=a[k]||'';preview(a.img||'');scrollTo(0,0)};
+d.onclick=()=>{apps=apps.filter(x=>x!==a);route()};c.append(e,d)}return c}));
+$('state').hidden=!!list.length;$('state').textContent='لا توجد مشاركات هنا بعد.'}
+function build(){const j=JSON.stringify(apps).replace(/</g,'\\u003c');return SRC.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+j+y)}
+function route(){const h=location.hash.slice(1);if(h==='admin')admin=true;
+$('form').hidden=!(admin&&h==='admin');$('out').value=build();
+const app=h.startsWith('app-')&&apps.find(a=>a.id===h.slice(4)),page=PAGES[h];
+$('one').hidden=!(app||page);$('tools').hidden=h!=='tools';$('list').hidden=!!(app||page)||h==='tools';
+const o=$('one');o.replaceChildren();
+if(page)put(o,el('h2',page[0]),el('p',page[1],'text'));
+if(app){const c=el('div','','card'),d=link('تثبيت من بلاي ستور','https://play.google.com/store/apps/details?id='+encodeURIComponent(app.id),'btn main');d.target='_blank';d.rel='noopener';
+put(c,image(app),el('small',app.cat),el('h2',app.name),el('p',app.desc,'text'),d);o.append(c)}
+const cat=h.startsWith('cat-')?CATS[h.slice(4)]:null;$('title').textContent=cat||'آخر المشاركات';
+$('quick').replaceChildren(...CATS.map((c,i)=>link(c+' ('+apps.filter(a=>a.cat===c).length+')','#cat-'+i,'btn')));
+cards(cat)}
+const preview=v=>{$('img').value=v;$('prev').src=v;$('prev').hidden=!v};
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();
+i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const m=Math.min(i.width,i.height);
+c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,192,192);preview(c.toDataURL('image/png'));URL.revokeObjectURL(u)};
+i.onerror=()=>$('msg').textContent='تعذّرت قراءة الصورة.';i.src=u};
+$('img').oninput=()=>preview($('img').value.trim());
+$('q').oninput=route;
+$('form').onsubmit=e=>{e.preventDefault();const id=pkg($('url').value),name=$('name').value.trim();
+if(!id){$('msg').textContent='الرابط غير صحيح. انسخه من صفحة التطبيق في بلاي ستور.';return}
+if(!name){$('msg').textContent='اكتب اسم التطبيق.';return}
+apps=[{id,name,cat:$('cat').value,img:$('img').value.trim(),desc:$('desc').value.trim()},...apps.filter(x=>x.id!==id)];$('form').reset();preview('');route();
+$('msg').textContent='تم الحفظ هنا مؤقتًا. انسخ الملف الجديد أو نزّله ثم ارفعه لينشر.'};
+$('save').onclick=()=>{const a=link('', URL.createObjectURL(new Blob([build()],{type:'text/html'})));a.download='index.html';document.body.append(a);a.click();a.remove()};
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').value).then(()=>$('msg').textContent='تم النسخ.').catch(()=>$('out').select());
+apps=JSON.parse($('data').textContent).map(a=>({desc:'',cat:CATS[0],...a}));route();onhashchange=()=>{route();scrollTo(0,0)};
+function calc(){const p=$('pp').value,n=$('pn').value;$('pr').textContent=p&&n?+(p*n/100).toFixed(4):'—';
+const v=$('uv').value,t=$('ut').value;$('ur').textContent=v?+({km:v*0.621371,kg:v*2.20462,c:v*9/5+32,gb:v*1024}[t]).toFixed(3):'—'}
+['pp','pn','uv','ut'].forEach(i=>$(i).oninput=calc);
+let timer=null;
+const show=s=>$('tr').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const stop=()=>{clearInterval(timer);timer=null;$('tb').textContent='ابدأ'};
+$('tm').oninput=()=>{stop();show(Math.max(0,Math.round($('tm').value*60)))};
+$('tb').onclick=()=>{if(timer){stop();$('tm').oninput();return}
+const end=Date.now()+$('tm').value*60000;if(end<=Date.now())return;$('tb').textContent='إيقاف';
+timer=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));show(s);if(!s){stop();$('tr').textContent='انتهى الوقت'}},250)};
+</script>
+</body>
+</html>
